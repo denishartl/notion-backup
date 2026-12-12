@@ -2,6 +2,8 @@
 
 Automated backups for Notion workspaces. Creates scheduled backups of all your Notion content with both JSON (for restore) and Markdown (for reading) formats.
 
+Documentation: [Notion Backup](https://app.notion.com/p/434c2516b45881369ea5dd834f8b4412) in Notion.
+
 ## Features
 
 - **Scheduled backups** via cron syntax
@@ -120,7 +122,7 @@ data/backups/{workspace}/{timestamp}/
 └── manifest.json                  # Backup summary
 ```
 
-Rows of synced databases, such as GitHub pull requests mirrored into Notion, have no page body. They are saved with their properties and an empty `blocks` list. See [`docs/synced-database-rows.md`](docs/synced-database-rows.md).
+Rows of synced databases, such as GitHub pull requests mirrored into Notion, have no page body. They are saved with their properties and an empty `blocks` list. See the section "Synced database rows" of [Notion Backup](https://app.notion.com/p/434c2516b45881369ea5dd834f8b4412) in Notion.
 
 ### Manifest Format
 
@@ -171,7 +173,7 @@ Each line is a JSON object with fields: `timestamp`, `level`, `msg`, `logger`.
 
 ## Monitoring
 
-The app exposes Prometheus metrics on port **9101** at `/metrics`. Grafana dashboards and alerts are built from these metrics — see [`MONITORING.md`](MONITORING.md) for the full metric reference, PromQL examples, LogQL queries, and alert rule descriptions.
+The app exposes Prometheus metrics on port **9101** at `/metrics`. Grafana dashboards and alerts are built from these metrics. See [Notion Backup Monitoring](https://app.notion.com/p/434c2516b458819dbeb5f079c49274ef) for the full metric reference, PromQL examples, LogQL queries, and alert rule descriptions.
 
 Alerting is handled by Grafana. Alert rules are provisioned from [`deploy/homelab/grafana-notion-backup-alerts.yaml`](deploy/homelab/grafana-notion-backup-alerts.yaml).
 
